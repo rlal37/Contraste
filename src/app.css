@@ -1,0 +1,116 @@
+/* app.css — sistema de design do Contraste.
+   Chrome em escala de cinza (a cor do usuário é o único assunto da tela),
+   um acento funcional, tipografia em três papéis. */
+
+:root {
+  /* Cor — chrome neutro */
+  --paper: #f7f8fa; /* fundo da página (papel frio, não cream) */
+  --panel: #ffffff; /* cartões elevados */
+  --panel-sunken: #f0f2f5; /* recuos, trilhos */
+  --ink: #14171f; /* texto principal (grafite) */
+  --ink-soft: #565c6b; /* texto secundário */
+  --ink-faint: #8a90a0; /* legendas, marcas d'água */
+  --line: #e1e4ea; /* hairlines */
+  --line-strong: #c9ced8;
+
+  /* Acento funcional (só no chrome, nunca no espécime) */
+  --accent: #2740e0;
+  --accent-ink: #1e33bf; /* variante escura p/ texto sobre papel */
+  --accent-wash: #eef0fe;
+
+  /* Status — sempre acompanhados de ícone + texto */
+  --pass: #0e7a46;
+  --pass-wash: #e7f4ec;
+  --fail: #be2f1c;
+  --fail-wash: #fbeae7;
+
+  /* Tipografia */
+  --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* Ritmo */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --shadow-sm: 0 1px 2px rgba(20, 23, 31, 0.06);
+  --shadow-md: 0 6px 24px -12px rgba(20, 23, 31, 0.25);
+
+  --maxw: 1120px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Eyebrow / rótulo utilitário */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* Foco visível e consistente — a própria ferramenta é exemplo de acessibilidade */
+:where(a, button, input, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 3px;
+}
+
+/* Utilitário: só para leitores de tela */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
