@@ -49,7 +49,9 @@ O núcleo puro fica isolado da UI e é testável sozinho:
 
 Publicado automaticamente no GitHub Pages a cada push na branch `main`, via
 [GitHub Actions](.github/workflows/deploy.yml). O `base` do Vite está fixado em
-`/contraste/` (nome do repositório) em [`vite.config.js`](vite.config.js).
+`/Contraste/` (nome do repositório) em [`vite.config.js`](vite.config.js).
+
+Em produção: <https://rlal37.github.io/Contraste/>
 
 ## Licença
 
